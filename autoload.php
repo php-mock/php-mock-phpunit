@@ -88,8 +88,12 @@ if ($hasVersion
         phpmock\phpunit\MockDisablerPHPUnit10::class,
         phpmock\phpunit\MockDisabler::class
     );
-} elseif (! class_exists(\PHPUnit\Framework\BaseTestListener::class)) {
-    include __DIR__ . '/compatibility/BaseTestListener.php';
+} elseif ($hasVersion
+    && version_compare(\PHPUnit\Runner\Version::id(), '7.0.0') >= 0
+) {
+    if (! class_exists(\PHPUnit\Framework\BaseTestListener::class)) {
+        include __DIR__ . '/compatibility/BaseTestListener.php';
+    }
     class_alias(
         phpmock\phpunit\MockDisablerPHPUnit7::class,
         phpmock\phpunit\MockDisabler::class
