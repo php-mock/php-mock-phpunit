@@ -62,6 +62,19 @@ trait PHPMock
      */
     public function getFunctionMock($namespace, $name)
     {
+        return new MockObjectProxy($this->buildFunctionMock($namespace, $name));
+    }
+
+    /**
+     * Builds and enables the PHPUnit mock which provides the function.
+     *
+     * @param string $namespace The function namespace.
+     * @param string $name      The function name.
+     *
+     * @return MockObject The PHPUnit mock.
+     */
+    private function buildFunctionMock($namespace, $name)
+    {
         $this->prepareCustomTemplates();
 
         $delegateBuilder = new MockDelegateFunctionBuilder();
@@ -86,7 +99,7 @@ trait PHPMock
 
         $this->registerForTearDown($functionMock);
 
-        return new MockObjectProxy($mock);
+        return $mock;
     }
 
     private function addMatcher($mock, $name)
