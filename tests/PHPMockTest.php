@@ -46,6 +46,13 @@ class PHPMockTest extends AbstractMockTestCase
         $this->assertEquals(2, sqrt(9));
     }
 
+    public function testFunctionMockReturnValue()
+    {
+        $this->getFunctionMock(__NAMESPACE__, "time")->expects($this->once())->willReturn(3);
+
+        $this->assertSame(3, time());
+    }
+
     public function testFunctionStub()
     {
         $this->getFunctionStub(__NAMESPACE__, "rand")->willReturn(4);
