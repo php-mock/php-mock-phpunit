@@ -75,7 +75,11 @@ class MockObjectProxyReturnTypes120 implements MockObject
 
     public function expects(InvocationOrder $matcher) : BuilderInvocationMocker
     {
-        return $this->mockObject->expects($matcher)->method(MockDelegateFunctionBuilder::METHOD);
+        $method = $this->functionName === null
+            ? MockDelegateFunctionBuilder::METHOD
+            : new FunctionNameConstraint($this->functionName);
+
+        return $this->mockObject->expects($matcher)->method($method);
     }
 
     public function method(Constraint|PropertyHook|string $constraint): InvocationStubber

@@ -119,6 +119,21 @@ class PHPMockTest extends AbstractMockTestCase
         }
     }
 
+    public function testFunctionMockFailureMessageNamesTheFunction()
+    {
+        $time = $this->getFunctionMock(__NAMESPACE__, "time");
+        $time->expects($this->once());
+
+        try {
+            $time->__phpunit_verify();
+            $this->fail("Expectation should fail");
+        } catch (ExpectationFailedException $e) {
+            time(); // satisfy the expectation
+        }
+
+        $this->assertTrue(strpos($e->getMessage(), 'method name is "time"') !== false, $e->getMessage());
+    }
+
     /**
      * Register a Deactivatable for a tear down.
      *
