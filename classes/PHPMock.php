@@ -68,7 +68,7 @@ trait PHPMock
      */
     public function getFunctionMock($namespace, $name)
     {
-        return new MockObjectProxy($this->buildFunctionMock($namespace, $name));
+        return new MockObjectProxy($this->buildFunctionMock($namespace, $name), $name);
     }
 
     /**
