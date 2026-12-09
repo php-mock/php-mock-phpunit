@@ -83,6 +83,17 @@ class PHPMockTest extends AbstractMockTestCase
         $this->assertSame(5, mt_rand());
     }
 
+    public function testFunctionMockMethodWithFunctionNameInDifferentCase()
+    {
+        if (! method_exists(MockObjectProxy::class, 'method')) {
+            $this->markTestSkipped('MockObjectProxy::method() requires PHPUnit 12 or newer.');
+        }
+
+        $this->getFunctionMock(__NAMESPACE__, "lcg_value")->method("LCG_VALUE")->willReturn(0.5);
+
+        $this->assertSame(0.5, lcg_value());
+    }
+
     /**
      * Tests failing an expectation.
      *

@@ -79,7 +79,10 @@ class MockObjectProxyReturnTypes120 implements MockObject
 
     public function method(Constraint|PropertyHook|string $constraint): InvocationStubber
     {
-        if ($this->functionName !== null && $constraint === $this->functionName) {
+        if ($this->functionName !== null
+            && is_string($constraint)
+            && strtolower($constraint) === strtolower($this->functionName)
+        ) {
             $constraint = MockDelegateFunctionBuilder::METHOD;
         }
 
