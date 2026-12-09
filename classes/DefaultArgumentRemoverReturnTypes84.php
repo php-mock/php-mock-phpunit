@@ -28,18 +28,7 @@ class DefaultArgumentRemoverReturnTypes84 extends InvocationOrder
      */
     public function matches(Invocation $invocation) : bool
     {
-        $iClass = class_exists(Invocation::class);
-
-        if ($iClass
-            || $invocation instanceof Invocation\StaticInvocation
-        ) {
-            $this->removeDefaultArguments(
-                $invocation,
-                $iClass ? Invocation::class : Invocation\StaticInvocation::class
-            );
-        } else {
-            MockFunctionGenerator::removeDefaultArguments($invocation->parameters);
-        }
+        $this->removeDefaultArguments($invocation);
 
         return false;
     }
@@ -66,16 +55,16 @@ class DefaultArgumentRemoverReturnTypes84 extends InvocationOrder
     }
 
     /**
-     * Remove default arguments from StaticInvocation or its children (hack)
+     * Remove default arguments from the Invocation (hack)
      *
      * @SuppressWarnings(PHPMD)
      */
-    private function removeDefaultArguments(Invocation $invocation, string $class)
+    private function removeDefaultArguments(Invocation $invocation)
     {
         $remover = function () {
             MockFunctionGenerator::removeDefaultArguments($this->parameters);
         };
 
-        $remover->bindTo($invocation, $class)();
+        $remover->bindTo($invocation, Invocation::class)();
     }
 }
