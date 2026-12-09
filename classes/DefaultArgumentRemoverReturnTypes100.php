@@ -92,11 +92,7 @@ class DefaultArgumentRemoverReturnTypes100 extends InvocationOrder
         $reflectionIsOptional = $reflection->getProperty('isReturnTypeNullable');
         ReflectionHelper::setAccessible($reflectionIsOptional);
 
-        $reflectionIsProxied = $reflection->getProperty('proxiedCall');
-        ReflectionHelper::setAccessible($reflectionIsProxied);
-
         $returnType = $reflectionReturnType->getValue($invocation);
-        $proxiedCall = $reflectionIsProxied->getValue($invocation);
 
         if ($reflectionIsOptional->getValue($invocation)) {
             $returnType = '?' . $returnType;
@@ -105,15 +101,24 @@ class DefaultArgumentRemoverReturnTypes100 extends InvocationOrder
         $parameters = $invocation->parameters();
         MockFunctionGenerator::removeDefaultArguments($parameters);
 
-        return new Invocation(
+        $arguments = [
             $invocation->className(),
             $invocation->methodName(),
             $parameters,
             $returnType,
             $invocation->object(),
-            false,
-            $proxiedCall
-        );
+        ];
+
+        // PHPUnit 10 and 11 only
+        if ($reflection->hasProperty('proxiedCall')) {
+            $reflectionIsProxied = $reflection->getProperty('proxiedCall');
+            ReflectionHelper::setAccessible($reflectionIsProxied);
+
+            $arguments[] = false;
+            $arguments[] = $reflectionIsProxied->getValue($invocation);
+        }
+
+        return new Invocation(...$arguments);
     }
 
     protected function shouldRemoveDefaultArgumentsWithReflection(Invocation $invocation)
