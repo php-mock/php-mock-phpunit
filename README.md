@@ -71,8 +71,8 @@ public function testRand()
 }
 ```
 
-A stub doesn't verify arguments: since PHPUnit 13.0.2, calling `with()` without
-`expects()` is deprecated as well. To constrain the arguments, use
+Don't constrain arguments on a stub: since PHPUnit 13.0.2, calling `with()`
+without `expects()` is deprecated as well. To constrain the arguments, use
 `getFunctionMock()` with a real invocation count, e.g. `expects($this->once())`.
 
 There's no need to disable the mocked function. The PHPUnit integration does
