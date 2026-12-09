@@ -51,6 +51,8 @@ class MockDisablerPHPUnit7 implements TestListener
      * @param int  $time The test duration.
      *
      * @see Mock::disable()
+     *
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function endTest(Test $test, float $time) : void
     {
