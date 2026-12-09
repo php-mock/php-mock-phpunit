@@ -120,13 +120,8 @@ if ($hasVersion
 if ($hasVersion
     && version_compare(\PHPUnit\Runner\Version::id(), '12.0.0') >= 0
 ) {
-    $classAlias(\phpmock\phpunit\DefaultArgumentRemoverReturnTypes100::class, \phpmock\phpunit\DefaultArgumentRemover::class);
+    $classAlias(\phpmock\phpunit\DefaultArgumentRemoverReturnTypes84::class, \phpmock\phpunit\DefaultArgumentRemover::class);
     $classAlias(\phpmock\phpunit\MockObjectProxyReturnTypes120::class, \phpmock\phpunit\MockObjectProxy::class);
-} elseif ($hasVersion
-    && version_compare(\PHPUnit\Runner\Version::id(), '10.0.0') >= 0
-) {
-    $classAlias(\phpmock\phpunit\DefaultArgumentRemoverReturnTypes100::class, \phpmock\phpunit\DefaultArgumentRemover::class);
-    $classAlias(\phpmock\phpunit\MockObjectProxyReturnTypes84::class, \phpmock\phpunit\MockObjectProxy::class);
 } elseif ($hasVersion
     && version_compare(\PHPUnit\Runner\Version::id(), '8.4.0') >= 0
 ) {
