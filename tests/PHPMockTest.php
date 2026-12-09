@@ -26,8 +26,7 @@ class PHPMockTest extends AbstractMockTestCase
 
     protected function mockFunction($namespace, $functionName, callable $function)
     {
-        $mock = $this->getFunctionMock($namespace, $functionName);
-        $mock->expects($this->any())->willReturnCallback($function);
+        $this->getFunctionStub($namespace, $functionName)->willReturnCallback($function);
     }
 
     protected function disableMocks()
@@ -45,6 +44,61 @@ class PHPMockTest extends AbstractMockTestCase
         $time->expects($this->once())->with(9)->willReturn(2);
 
         $this->assertEquals(2, sqrt(9));
+    }
+
+    public function testFunctionMockReturnValue()
+    {
+        $this->getFunctionMock(__NAMESPACE__, "time")->expects($this->once())->willReturn(3);
+
+        $this->assertSame(3, time());
+    }
+
+    public function testFunctionStub()
+    {
+        $this->getFunctionStub(__NAMESPACE__, "rand")->willReturn(4);
+
+        $this->assertSame(4, rand());
+        $this->assertSame(4, rand());
+    }
+
+    public function testFunctionStubWithArguments()
+    {
+        $this->getFunctionStub(__NAMESPACE__, "str_repeat")->willReturnCallback(
+            function ($string, $times) {
+                return "$times x $string";
+            }
+        );
+
+        $this->assertSame("3 x a", str_repeat("a", 3));
+    }
+
+    public function testFunctionStubIsNotVerified()
+    {
+        $this->getFunctionStub(__NAMESPACE__, "getmypid")->willReturn(1);
+
+        $this->assertTrue(true);
+    }
+
+    public function testFunctionMockMethodWithFunctionName()
+    {
+        if (! method_exists(MockObjectProxy::class, 'method')) {
+            $this->markTestSkipped('MockObjectProxy::method() requires PHPUnit 12 or newer.');
+        }
+
+        $this->getFunctionMock(__NAMESPACE__, "mt_rand")->method("mt_rand")->willReturn(5);
+
+        $this->assertSame(5, mt_rand());
+    }
+
+    public function testFunctionMockMethodWithFunctionNameInDifferentCase()
+    {
+        if (! method_exists(MockObjectProxy::class, 'method')) {
+            $this->markTestSkipped('MockObjectProxy::method() requires PHPUnit 12 or newer.');
+        }
+
+        $this->getFunctionMock(__NAMESPACE__, "lcg_value")->method("LCG_VALUE")->willReturn(0.5);
+
+        $this->assertSame(0.5, lcg_value());
     }
 
     /**

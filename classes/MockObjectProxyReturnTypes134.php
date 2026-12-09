@@ -28,13 +28,20 @@ class MockObjectProxyReturnTypes134 implements MockObject
     private $mockObject;
 
     /**
+     * @var string|null $functionName The mocked function name.
+     */
+    private $functionName;
+
+    /**
      * Inject the subject.
      *
-     * @param MockObject $mockObject   The subject.
+     * @param MockObject  $mockObject   The subject.
+     * @param string|null $functionName The mocked function name.
      */
-    public function __construct(MockObject $mockObject)
+    public function __construct(MockObject $mockObject, $functionName = null)
     {
         $this->mockObject = $mockObject;
+        $this->functionName = $functionName;
     }
 
     /**
@@ -73,6 +80,13 @@ class MockObjectProxyReturnTypes134 implements MockObject
 
     public function method(Constraint|PropertyHook|string $constraint): InvocationStubber
     {
+        if ($this->functionName !== null
+            && is_string($constraint)
+            && strtolower($constraint) === strtolower($this->functionName)
+        ) {
+            $constraint = MockDelegateFunctionBuilder::METHOD;
+        }
+
         return $this->mockObject->method($constraint);
     }
 
