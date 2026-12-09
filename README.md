@@ -58,9 +58,8 @@ class BuiltinTest extends \PHPUnit\Framework\TestCase
 ```
 
 If you only need to configure the return value and don't care how often the
-function is called, use
-[`getFunctionStub()`](http://php-mock.github.io/php-mock-phpunit/api/class-phpmock.phpunit.PHPMock.html#_getFunctionStub)
-instead of `expects($this->any())`, which is deprecated since PHPUnit 13:
+function is called, use `getFunctionStub()` instead of `expects($this->any())`,
+which is deprecated since PHPUnit 13:
 
 ```php
 public function testRand()
@@ -91,9 +90,19 @@ This library comes with the same restrictions as the underlying
   in the tested class. This is documented in [Bug #68541](https://bugs.php.net/bug.php?id=68541).
   In most cases you can ignore this restriction. But if you happen to run into
   this issue you can call [`PHPMock::defineFunctionMock()`](http://php-mock.github.io/php-mock-phpunit/api/class-phpmock.phpunit.PHPMock.html#_defineFunctionMock)
-  before that first call (e.g. with `@beforeClass`).
+  before that first call, e.g. in `setUpBeforeClass()`:
+
+  ```php
+  public static function setUpBeforeClass(): void
+  {
+      self::defineFunctionMock(__NAMESPACE__, "time");
+  }
+  ```
+
   This would define a side effectless namespaced function. Another effective
-  approach is running your test in an isolated process (e.g. with `@runInSeparateProcess`).
+  approach is running your test in an isolated process (with the
+  `#[RunInSeparateProcess]` attribute, or the `@runInSeparateProcess`
+  annotation before PHPUnit 10).
 
 ## License and authors
 
