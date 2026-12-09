@@ -34,6 +34,12 @@ use SebastianBergmann\Template\Template;
  *         $time->expects($this->once())->willReturn(3);
  *         $this->assertEquals(3, time());
  *     }
+ *
+ *     public function testBaz()
+ *     {
+ *         $this->getFunctionStub(__NAMESPACE__, "rand")->willReturn(4);
+ *         $this->assertEquals(4, rand());
+ *     }
  * }
  * </code>
  *
@@ -63,6 +69,24 @@ trait PHPMock
     public function getFunctionMock($namespace, $name)
     {
         return new MockObjectProxy($this->buildFunctionMock($namespace, $name));
+    }
+
+    /**
+     * Returns the enabled function stub.
+     *
+     * Use it when only the return value matters and the invocations should
+     * not be verified, e.g. instead of expects($this->any()).
+     *
+     * This stub will be disabled automatically after the test run.
+     *
+     * @param string $namespace The function namespace.
+     * @param string $name      The function name.
+     *
+     * @return \PHPUnit\Framework\MockObject\InvocationStubber|\PHPUnit\Framework\MockObject\Builder\InvocationMocker
+     */
+    public function getFunctionStub($namespace, $name)
+    {
+        return $this->buildFunctionMock($namespace, $name)->method(MockDelegateFunctionBuilder::METHOD);
     }
 
     /**

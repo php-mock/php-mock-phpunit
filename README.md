@@ -57,6 +57,20 @@ class BuiltinTest extends \PHPUnit\Framework\TestCase
 }
 ```
 
+If you only need to configure the return value and don't care how often the
+function is called, use
+[`getFunctionStub()`](http://php-mock.github.io/php-mock-phpunit/api/class-phpmock.phpunit.PHPMock.html#_getFunctionStub)
+instead of `expects($this->any())`, which is deprecated since PHPUnit 13:
+
+```php
+public function testRand()
+{
+    $this->getFunctionStub(__NAMESPACE__, "rand")->willReturn(4);
+
+    $this->assertEquals(4, rand());
+}
+```
+
 There's no need to disable the mocked function. The PHPUnit integration does
 that for you.
 

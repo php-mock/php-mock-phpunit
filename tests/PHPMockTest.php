@@ -26,8 +26,7 @@ class PHPMockTest extends AbstractMockTestCase
 
     protected function mockFunction($namespace, $functionName, callable $function)
     {
-        $mock = $this->getFunctionMock($namespace, $functionName);
-        $mock->expects($this->any())->willReturnCallback($function);
+        $this->getFunctionStub($namespace, $functionName)->willReturnCallback($function);
     }
 
     protected function disableMocks()
@@ -45,6 +44,32 @@ class PHPMockTest extends AbstractMockTestCase
         $time->expects($this->once())->with(9)->willReturn(2);
 
         $this->assertEquals(2, sqrt(9));
+    }
+
+    public function testFunctionStub()
+    {
+        $this->getFunctionStub(__NAMESPACE__, "rand")->willReturn(4);
+
+        $this->assertSame(4, rand());
+        $this->assertSame(4, rand());
+    }
+
+    public function testFunctionStubWithArguments()
+    {
+        $this->getFunctionStub(__NAMESPACE__, "str_repeat")->willReturnCallback(
+            function ($string, $times) {
+                return "$times x $string";
+            }
+        );
+
+        $this->assertSame("3 x a", str_repeat("a", 3));
+    }
+
+    public function testFunctionStubIsNotVerified()
+    {
+        $this->getFunctionStub(__NAMESPACE__, "getmypid")->willReturn(1);
+
+        $this->assertTrue(true);
     }
 
     /**
