@@ -5,6 +5,7 @@ namespace phpmock\phpunit;
 use phpmock\integration\MockDelegateFunctionBuilder;
 use PHPUnit\Framework\Constraint\Constraint;
 use PHPUnit\Framework\MockObject\Builder\InvocationMocker as BuilderInvocationMocker;
+use PHPUnit\Framework\MockObject\InvocationJournal;
 use PHPUnit\Framework\MockObject\InvocationStubber;
 use PHPUnit\Framework\MockObject\InvocationHandler;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -87,6 +88,17 @@ class MockObjectProxyReturnTypes120 implements MockObject
         }
 
         return $this->mockObject->method($constraint);
+    }
+
+    /**
+     * Part of the contract since PHPUnit 13.4.
+     */
+    public function recordInvocationsIn(
+        InvocationJournal $journal,
+        ?string $label = null,
+        array $methodLabels = []
+    ) : void {
+        $this->mockObject->recordInvocationsIn($journal, $label, $methodLabels);
     }
 
     /**
